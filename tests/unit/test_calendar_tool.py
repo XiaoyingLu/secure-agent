@@ -7,14 +7,18 @@ The mock path targets the GraphClient imported inside calendar_tool.py.
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock
 
 import pytest
 
-from graph.graph_client import GraphAuthError, GraphPermissionError, GraphRateLimitError
-from tools.calendar_tool import CalendarTool, CalendarToolInput
+from secure_agent.graph.graph_client import (
+    GraphAuthError,
+    GraphPermissionError,
+    GraphRateLimitError,
+)
+from secure_agent.tools.calendar_tool import CalendarTool, CalendarToolInput
 
-PATCH_TARGET = "tools.calendar_tool.GraphClient"
+PATCH_TARGET = "secure_agent.tools.calendar_tool.GraphClient"
 FAKE_TOKEN = "obo-token-calendar"  # noqa: S105
 
 
