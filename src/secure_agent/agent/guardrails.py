@@ -162,13 +162,13 @@ class Guardrails:
         """Reject generated text that Content Safety rates above policy threshold.
 
         If Content Safety is not configured (no endpoint/key), the text is
-        returned unfiltered ΓÇö this avoids hard failures in local dev or
+        returned unfiltered — this avoids hard failures in local dev or
         environments where Content Safety is an optional guard.
         """
         try:
             client = self._get_content_safety_client()
         except RuntimeError:
-            # Content Safety not configured ΓÇö skip filtering gracefully
+            # Content Safety not configured — skip filtering gracefully
             return text
 
         result = await asyncio.to_thread(

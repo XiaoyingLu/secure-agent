@@ -107,7 +107,7 @@ class OBOClient:
             scopes,
         )
 
-        # Log result keys (scrubbed ΓÇö don't log token values).
+        # Log result keys (scrubbed — don't log token values).
         result_keys = set(result.keys()) if result else set()
         has_error = "error" in result
         has_access_token = "access_token" in result
@@ -139,7 +139,7 @@ class OBOClient:
         
         # Validate that the token is not empty (MSAL sometimes returns "" or None).
         if not access_token or not isinstance(access_token, str) or not access_token.strip():
-            error_msg = f"OBO response returned empty/invalid access_token: {access_token!r}"
+            error_msg = "OBO response returned an empty or invalid access_token"
             logger.error(error_msg)
             raise OBOError(error_msg)
         self._cache[cache_key] = _CachedOBOToken(

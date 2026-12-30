@@ -7,7 +7,7 @@ This project is a FastAPI-based secure AI agent with Microsoft Entra ID authenti
 ### 1. Create a virtual environment
 
 ```powershell
-cd C:\Users\amber.lu\Projects\secure-agent
+cd path\to\secure-agent
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```

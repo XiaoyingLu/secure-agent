@@ -38,7 +38,7 @@ def generate_pkce_pair(length: int = _DEFAULT_PKCE_LENGTH) -> PKCEPair:
     """Generate a PKCE code_verifier and S256 code_challenge (RFC 7636).
 
     Args:
-        length: Verifier length (43ΓÇô128 characters per RFC 7636).
+        length: Verifier length (43–128 characters per RFC 7636).
 
     Returns:
         PKCEPair with verifier, challenge, and method ``S256``.
@@ -110,7 +110,7 @@ class MSALClient:
         """Generate and store PKCE credentials for the current login session.
 
         Args:
-            length: Verifier length (43ΓÇô128).
+            length: Verifier length (43–128).
 
         Returns:
             The generated PKCE pair.

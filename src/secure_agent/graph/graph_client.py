@@ -34,7 +34,7 @@ class GraphPermissionError(GraphClientError):
 
 
 class GraphRateLimitError(GraphClientError):
-    """Raised on HTTP 429 ΓÇö Graph is throttling the caller.
+    """Raised on HTTP 429 — Graph is throttling the caller.
  
     Attributes:
         retry_after: Seconds to wait before retrying, as advised by Graph.
@@ -53,11 +53,11 @@ class GraphRateLimitError(GraphClientError):
 
 
 class GraphNotFoundError(GraphClientError):
-    """Raised on HTTP 404 ΓÇö the requested resource does not exist."""
+    """Raised on HTTP 404 — the requested resource does not exist."""
  
  
 class GraphServerError(GraphClientError):
-    """Raised on HTTP 5xx ΓÇö Graph-side failure."""
+    """Raised on HTTP 5xx — Graph-side failure."""
 
 
 def _parse_retry_after(response: httpx.Response) -> int | str | None:
@@ -137,11 +137,6 @@ class GraphClient:
         if not token or not token.strip():
             raise ValueError("Authorization token must not be empty or whitespace")
         auth_header = f"Bearer {token}"
-        logger.debug(
-            "Graph auth header: Bearer %s... (len=%d)",
-            token[:20],
-            len(token),
-        )
         return {
             "Authorization": auth_header,
             "Accept": "application/json",
@@ -203,7 +198,7 @@ class GraphClient:
 
         if status == 429:
             retry_after = _parse_retry_after(response)
-            logger.warning("Graph 429 ΓÇö throttled. retry_after=%s", retry_after)
+            logger.warning("Graph 429 — throttled. retry_after=%s", retry_after)
             raise GraphRateLimitError(message, status, retry_after=retry_after, response_body=body)
 
         if status == 404:
@@ -264,7 +259,7 @@ class GraphClient:
  
         Args:
             token: A valid delegated OBO token scoped to ``Mail.Read``.
-            top: Maximum number of messages to return (1ΓÇô50).
+            top: Maximum number of messages to return (1–50).
             filter_unread: When True, only return unread messages.
  
         Returns:
@@ -305,13 +300,13 @@ class GraphClient:
  
         Uses the Graph Search API (``/search/query``) with a ``driveItem``
         entity type so results are scoped to SharePoint / OneDrive files the
-        user can already access.  Graph enforces the user's ACLs ΓÇö no data
+        user can already access.  Graph enforces the user's ACLs — no data
         from sites they lack permission to read will be returned.
  
         Args:
             token: A valid delegated OBO token scoped to ``Sites.Read.All``.
             query: Free-text search query (e.g. ``"Q3 budget report"``).
-            top: Maximum number of results to return (1ΓÇô25).
+            top: Maximum number of results to return (1–25).
  
         Returns:
             A flat list of hit dicts, each containing the fields requested
@@ -394,7 +389,7 @@ class GraphClient:
             GraphPermissionError: Token lacks ``Calendars.Read``.
             GraphRateLimitError: Throttled by Graph.
         """
-        # Use calendarView (recommended over /me/events?$filter) ΓÇö it handles
+        # Use calendarView (recommended over /me/events?$filter) — it handles
         # recurring event expansion and accepts startDateTime/endDateTime as
         # plain query parameters rather than OData $filter expressions.
         # Note: calendarView returns results in chronological order by default;

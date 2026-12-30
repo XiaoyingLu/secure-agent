@@ -94,11 +94,11 @@ def _assert_graph_audience(token: str) -> None:
     try:
         payload = _decode_jwt_payload(token)
     except Exception:
-        return  # can't decode ΓÇö let Graph reject it with its own error
+        return  # can't decode — let Graph reject it with its own error
 
     aud = payload.get("aud")
     if aud is None:
-        return  # token is not a decodable JWT or has no aud claim ΓÇö skip
+        return  # token is not a decodable JWT or has no aud claim — skip
 
     # aud may be a string or a list of strings in some token formats.
     aud_values: set[str] = {aud} if isinstance(aud, str) else set(aud)  # type: ignore[arg-type]
@@ -257,7 +257,7 @@ class FoundryAgent:
         
         conversation_id = await self._get_or_create_conversation(conversation_id)
 
-        # OBO exchange is deferred ΓÇö only performed when tools are actually called.
+        # OBO exchange is deferred — only performed when tools are actually called.
         # This avoids failures from app-only / client-credentials tokens when no
         # tools are needed (the token is not a user assertion and cannot be
         # exchanged via the OBO flow).
@@ -386,7 +386,7 @@ class FoundryAgent:
                         )
 
             if not function_outputs:
-                # No more tool calls ΓÇö model has produced its final answer
+                # No more tool calls — model has produced its final answer
                 break
 
             # Feed results back and loop
@@ -509,7 +509,7 @@ def _describe_extra_tools(tools: Iterable[BaseTool]) -> str:
         return ""
     lines = ["\n\n## Additional available tools\n"]
     for tool in extra:
-        lines.append(f"- **{tool.name}** ΓÇö {tool.description}")
+        lines.append(f"- **{tool.name}** — {tool.description}")
     lines.append(
         "\nThese tools are real and callable. Call them directly when relevant instead of "
         "assuming the requested data lives in email, calendar, or SharePoint/OneDrive."

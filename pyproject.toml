@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "secure-agent"
 version = "0.1.0"
-description = "Add your description here"
+description = "FastAPI AI agent that queries Microsoft 365 data with delegated Entra ID permissions"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
